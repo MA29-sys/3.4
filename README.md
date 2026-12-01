@@ -1,28 +1,36 @@
-# Katalog
+# Notatnik — zadania 3.2 i 3.4
 
-Prosta aplikacja desktopowa Avalonia do przeglądania i uzupełniania katalogu z pliku `dane/pozycje.txt`.
-
-## Uruchamianie
-
-Wymagany jest .NET SDK 10. W folderze projektu uruchom:
+Projekt utworzony z czystego szablonu Avalonia. Uruchomienie:
 
 ```powershell
 dotnet run
 ```
 
-Plik danych jest kopiowany do katalogu wyjściowego aplikacji. Każdy rekord ma format `tytuł;rok;ocena`.
+## Runda 1
 
-## Zadanie 3.3 — sprawdzenie pliku reguł
+W świeżym wątku użyj prośby:
 
-W VS Code dla harnessu GitHub Copilot projektowy plik instrukcji może być `AGENTS.md` w katalogu głównym repozytorium lub `.github/copilot-instructions.md`. **Ten projekt używa `AGENTS.md` w katalogu głównym**, aby zachować wspólny format. Potwierdza to [dokumentacja VS Code](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference), sprawdzona 17 listopada 2026 r.
+> Zrób notatnik: pole na tytuł, pole na treść, przycisk zapisu i lista zapisanych notatek. Notatki mają być zapisywane do pliku.
 
-Porównanie dokumentacji z drugim narzędziem: OpenAI Codex również odczytuje `AGENTS.md` z katalogu projektu i stosuje pliki z kolejnych katalogów w ścieżce do katalogu roboczego. Źródło: [Codex — AGENTS.md](https://developers.openai.com/codex/guides/agents-md), sprawdzone 17 listopada 2026 r. Oba narzędzia rozpoznają więc ten sam plik projektu. To porównanie dokumentacji; nie zastępuje wymaganego porównania z osobą pracującą w drugim narzędziu.
+Uruchom aplikację, zapisz dwie notatki, otwórz plik wynikowy w edytorze tekstu i zachowaj jego rzeczywistą zawartość jako `rundy/runda-1.md`. Zapisz też nazwę pliku i commit z opisem `runda 1`.
 
-Wysłano po jednej krótkiej prośbie w dwóch świeżych rozmowach, bez wklejania zasad projektu. Obie rozmowy wykryły, że dany ekran już istnieje, więc nie zmieniły plików. Liczba poniżej oznacza wyłącznie złamane reguły w zmianach tych rozmów (nie audyt kodu, który istniał wcześniej):
+## Wymagane artefakty
 
-| Świeża rozmowa | Złamane reguły w zmianach |
-|---|---:|
-| Prośba o ekran szczegółów | 0 — nie wprowadzono zmian |
-| Prośba o formularz dodawania | 0 — nie wprowadzono zmian |
+- `rundy/runda-1.md`–`rundy/runda-5.md`: rzeczywiste pliki wynikowe kolejnych rund.
+- `rundy/runda-X-powtorka.md`: rezultat jednego ponownego uruchomienia identycznej prośby.
+- W README: obserwacje z powtórki, rekomendacja promptowa producenta używanego modelu, link i data odczytania.
+- Osobny commit dla każdej rundy. Obsługę błędu zapisu dopisz i zatwierdź własnoręcznie.
 
-Te wyniki nie odtwarzają ćwiczenia w pełni: ekrany zostały zbudowane przed świeżymi rozmowami, więc nie było możliwe policzenie złamanych reguł przy pierwszym wygenerowaniu ani zmierzenie poprawy po ich przepisaniu. Nie przedstawiam tych zer jako takiego pomiaru.
+## Implementacja i weryfikacja
+
+Kod zapisuje wpisy do `notatki.md` w formacie Markdown, z najnowszą notatką na górze. Zapis jest wykonywany przez plik tymczasowy i zastąpienie docelowego pliku, a polskie znaki są kodowane w UTF-8. `dotnet build` oraz smoke test pięciu wpisów przechodzą. Test sprawdził również, że nieznany format pliku jest zgłaszany zamiast ładowany jako pusta lista. Szczegóły i nierozstrzygnięte przypadki są w [`dziennik.md`](./dziennik.md).
+
+### Artefakty eksperymentu promptowego nadal brakują
+
+Nie zachowano rzeczywistych plików wynikowych rund 1–5 ani powtórki, oryginalnych próśb, token countów lub obserwacji z porównania rund. Nie są odtwarzane z pamięci ani zastępowane wymyślonymi danymi; do pełnego wykonania zadania trzeba wykonać eksperyment i zapisać jego wyniki.
+
+### Zadanie 3.4
+
+Analiza trzech błędów i uczciwy zapis dostępnych sprawdzeń są w [`rozbierz-to.md`](./rozbierz-to.md) i [`dziennik.md`](./dziennik.md). Test GUI oraz test odmowy dostępu nadal wymagają ręcznego wykonania.
+
+To repozytorium jest kopią weryfikacyjną notatnika dla zadania 3.4. Repozytorium źródłowe notatnika i dalsza historia zmian znajdują się w [MA29-sys/3.2](https://github.com/MA29-sys/3.2). Zachowane wyniki eksperymentu promptowego nie zostały odtworzone ani wymyślone.

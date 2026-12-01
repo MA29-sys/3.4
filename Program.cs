@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace katalog;
+namespace notatnik;
 
 class Program
 {
