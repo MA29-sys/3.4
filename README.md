@@ -29,8 +29,12 @@ Kod zapisuje wpisy do `notatki.md` w formacie Markdown, z najnowszą notatką na
 
 Nie zachowano rzeczywistych plików wynikowych rund 1–5 ani powtórki, oryginalnych próśb, token countów lub obserwacji z porównania rund. Nie są odtwarzane z pamięci ani zastępowane wymyślonymi danymi; do pełnego wykonania zadania trzeba wykonać eksperyment i zapisać jego wyniki.
 
+Obsługa błędów zapisu jest obecna w aplikacji, lecz została dopracowana przez asystenta w tej sesji; nie stanowi dowodu, że wymagany blok został wykonany własnoręcznie przez ucznia.
+
 ### Zadanie 3.4
 
 Analiza trzech błędów i uczciwy zapis dostępnych sprawdzeń są w [`rozbierz-to.md`](./rozbierz-to.md) i [`dziennik.md`](./dziennik.md). Test GUI oraz test odmowy dostępu nadal wymagają ręcznego wykonania.
 
 To repozytorium jest kopią weryfikacyjną notatnika dla zadania 3.4. Repozytorium źródłowe notatnika i dalsza historia zmian znajdują się w [MA29-sys/3.2](https://github.com/MA29-sys/3.2). Zachowane wyniki eksperymentu promptowego nie zostały odtworzone ani wymyślone.
+
+Analiza w `rozbierz-to.md` została przygotowana przez asystenta jako pomoc; nie zastępuje samodzielnego wykonania ćwiczenia przez ucznia.
